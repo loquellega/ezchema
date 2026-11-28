@@ -29,7 +29,7 @@
   "version": "borrador 1",
   "contacto": "",
   "logo": "",
-  "descripcion": "Cuarto de 5 × 5 m con muros de 3.2 m. 2 proyectores de 3000 lúmenes y 1920 × 1080 px, colgados de techo e invertidos, con la lente a 3 m. Cada proyector va de frente a su muro, a 4.5 m, y las dos imágenes se juntan en la esquina sin blending. Cada imagen mide 3.75 × 2.11 m (de 0.84 a 2.95 m de altura). El contenido se entrega en un lienzo de 3840 × 1080 px. Brillo aproximado de 379 lux sobre muro blanco; el cuarto debe estar oscuro. Cerca de los muros proyectados (a menos de 1.9 m) una persona de pie corta el haz y proyecta sombra."
+  "descripcion": "Cuarto de 5 × 5 m con muros de 3.2 m. 2 proyectores de 3000 lúmenes y 1920 × 1080 px, colgados de techo e invertidos, con la lente a 3 m. Cada proyector va de frente a su muro, a 4.5 m, y las dos imágenes se juntan en la esquina sin blending. Cada imagen mide 3.75 × 2.11 m (de 0.84 a 2.95 m de altura). El contenido se entrega en un lienzo de 3840 × 1080 px. Brillo aproximado de 379 lux sobre muro blanco; el cuarto debe estar oscuro. Cerca de los muros proyectados (a menos de 1.9 m) una persona de pie corta el haz y proyecta sombra. La señal sale de Media server por HDMI."
  },
  "pages": [
   {
@@ -397,39 +397,14 @@
    "cls": "device",
    "t": "server",
    "x": 200,
-   "y": 480,
+   "y": 460,
    "label": "Media server"
   },
   {
    "model": "Epson 1080p",
    "qty": 1,
    "provee": "Producción",
-   "notes": "",
-   "url": "",
-   "ins": [
-    "HDMI"
-   ],
-   "outs": [
-    "Lente"
-   ],
-   "layer": "L1",
-   "id": "n-pA",
-   "key": "proj-std",
-   "cls": "device",
-   "t": "projector",
-   "x": 20,
-   "y": 320,
-   "label": "Proyector A",
-   "lens": "std",
-   "trMin": 1.2,
-   "trMax": 1.45,
-   "lm": 3000.0
-  },
-  {
-   "model": "Epson 1080p",
-   "qty": 1,
-   "provee": "Producción",
-   "notes": "",
+   "notes": "Colgado de techo e invertido, lente a 3 m; enfocado a su muro a 4.5 m.",
    "url": "",
    "ins": [
     "HDMI"
@@ -442,8 +417,8 @@
    "key": "proj-std",
    "cls": "device",
    "t": "projector",
-   "x": 380,
-   "y": 320,
+   "x": 20,
+   "y": 300,
    "label": "Proyector B",
    "lens": "std",
    "trMin": 1.2,
@@ -451,26 +426,29 @@
    "lm": 3000.0
   },
   {
-   "model": "",
+   "model": "Epson 1080p",
    "qty": 1,
-   "provee": "Teatro / venue",
-   "notes": "Muro de 5 × 3.2 m",
+   "provee": "Producción",
+   "notes": "Colgado de techo e invertido, lente a 3 m; enfocado a su muro a 4.5 m.",
    "url": "",
    "ins": [
-    "Proyección"
+    "HDMI"
    ],
-   "outs": [],
+   "outs": [
+    "Lente"
+   ],
    "layer": "L1",
-   "id": "n-mA",
-   "key": "gen-surf",
-   "cls": "surface",
-   "t": "rear",
-   "x": 20,
-   "y": 160,
-   "label": "Muro A",
-   "mat": "Zona de imagen, muro blanco mate",
-   "sw": 3.75,
-   "sh": 2.11
+   "id": "n-pA",
+   "key": "proj-std",
+   "cls": "device",
+   "t": "projector",
+   "x": 380,
+   "y": 300,
+   "label": "Proyector A",
+   "lens": "std",
+   "trMin": 1.2,
+   "trMax": 1.45,
+   "lm": 3000.0
   },
   {
    "model": "",
@@ -487,9 +465,31 @@
    "key": "gen-surf",
    "cls": "surface",
    "t": "rear",
-   "x": 380,
+   "x": 20,
    "y": 160,
    "label": "Muro B",
+   "mat": "Zona de imagen, muro blanco mate",
+   "sw": 3.75,
+   "sh": 2.11
+  },
+  {
+   "model": "",
+   "qty": 1,
+   "provee": "Teatro / venue",
+   "notes": "Muro de 5 × 3.2 m",
+   "url": "",
+   "ins": [
+    "Proyección"
+   ],
+   "outs": [],
+   "layer": "L1",
+   "id": "n-mA",
+   "key": "gen-surf",
+   "cls": "surface",
+   "t": "rear",
+   "x": 380,
+   "y": 160,
+   "label": "Muro A",
    "mat": "Zona de imagen, muro blanco mate",
    "sw": 3.75,
    "sh": 2.11
@@ -507,8 +507,8 @@
    "key": "op-video",
    "cls": "person",
    "t": "person",
-   "x": 200,
-   "y": 640,
+   "x": 380,
+   "y": 610,
    "label": "Operación de video"
   },
   {
@@ -641,7 +641,7 @@
     "i": 0
    },
    "b": {
-    "n": "n-pA",
+    "n": "n-pB",
     "s": "in",
     "i": 0
    },
@@ -657,7 +657,7 @@
     "i": 1
    },
    "b": {
-    "n": "n-pB",
+    "n": "n-pA",
     "s": "in",
     "i": 0
    },

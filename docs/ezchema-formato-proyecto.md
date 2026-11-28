@@ -1,7 +1,7 @@
 # Ezchema · Formato de proyecto para generar borradores
 
 **Para:** el skill que convierte el análisis de un texto (obra, guion, dramaturgia) en un proyecto multimedia de Ezchema.
-**Versión de Ezchema:** v0.43 · Formato de documento `v: 4` · Colección Alchemy of Meaning (Alquimia del Significado), hectorcruz.com.mx.
+**Versión de Ezchema:** v0.44 · Formato de documento `v: 4` · Colección Alchemy of Meaning (Alquimia del Significado), hectorcruz.com.mx.
 
 ## 0. Cambios para el skill desde la versión anterior de este documento
 
@@ -13,6 +13,17 @@
 6. **Proyección completa (v0.43).** El `beamer` acepta resolución (`resX`, `resY`), muro al que apunta (`aim`) y lienzo de entrada (`cvg`, `cvo`, `blend`). Para cálculos de cuartos y muros usa la skill `ezchema-proyeccion` (script `herramientas/proyeccion.py`).
 
 ## 1. Qué produce el skill
+
+**Desde v0.44, además del archivo, un enlace que lo abre directo:** `https://hectorcruz.com.mx/app/esquema/#p=z.<datos>`, donde `<datos>` es el JSON compacto comprimido con deflate sin encabezado (raw, `wbits = -15`) y codificado en base64url sin `=`. Sin compresión se puede usar `#p=j.<base64url del JSON>`. También funciona `?src=<URL de un .json>` (GitHub: se acepta la URL de `blob`). En Python:
+
+```python
+import json, zlib, base64
+raw = json.dumps(doc, ensure_ascii=False, separators=(',', ':')).encode()
+c = zlib.compressobj(9, zlib.DEFLATED, -15)
+link = 'https://hectorcruz.com.mx/app/esquema/#p=z.' + base64.urlsafe_b64encode(c.compress(raw) + c.flush()).decode().rstrip('=')
+```
+No metas imágenes (`img3`, `logo`, nodos `image`) en el enlace: crecen demasiado.
+
 
 Un archivo **`.json`** que Ezchema abre con **Abrir**. También sirve para el servidor privado, que guarda el mismo objeto dentro de `{"doc": …}`. Ezchema acepta el documento solo o envuelto en `doc`.
 

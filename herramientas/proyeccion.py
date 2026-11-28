@@ -12,7 +12,15 @@ Coordenadas de la planta: el cuarto empieza en la esquina superior izquierda.
 Muro A = muro de arriba (a lo ancho). Muro B = muro de la izquierda (a lo fondo).
 Parte de la colección Alchemy of Meaning (Alquimia del Significado). GPL-3.0.
 """
-import json, math, sys, copy
+import json, math, sys, copy, zlib, base64
+
+APP_URL = 'https://hectorcruz.com.mx/app/esquema/'
+
+def enlace(doc, base=APP_URL):
+    """Enlace que abre el proyecto directo en Ezchema v0.44+: JSON compacto, deflate raw, base64url (#p=z.…)."""
+    raw = json.dumps(doc, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    c = zlib.compressobj(9, zlib.DEFLATED, -15)
+    return base + '#p=z.' + base64.urlsafe_b64encode(c.compress(raw) + c.flush()).decode().rstrip('=')
 
 ASP = {'16:9': 9 / 16, '16:10': 10 / 16, '4:3': 3 / 4}
 
@@ -182,6 +190,9 @@ def report(cfg, R):
 if __name__ == '__main__':
     cfg = json.load(open(sys.argv[1], encoding='utf-8')); base = sys.argv[2] if len(sys.argv) > 2 else 'proyeccion'
     R = calc(cfg)
-    json.dump(build(cfg, R), open(base + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    open(base + '.md', 'w', encoding='utf-8').write(report(cfg, R))
-    print(report(cfg, R))
+    doc = build(cfg, R)
+    json.dump(doc, open(base + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    url = enlace(doc, cfg.get('appUrl', APP_URL))
+    open(base + '.url.txt', 'w', encoding='utf-8').write(url + '\n')
+    open(base + '.md', 'w', encoding='utf-8').write(report(cfg, R) + f'\n[Abrir en Ezchema]({url})\n')
+    print(report(cfg, R)); print(f'Enlace ({len(url)} caracteres) en {base}.url.txt')

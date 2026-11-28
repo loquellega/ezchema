@@ -1,6 +1,13 @@
 # Ezchema · Hoja de ruta
 
-Versión publicada: **v0.43** (resolución, apuntar a un muro, lienzo de entrada con blending, mapa de píxeles, aviso de haces bloqueados).
+Versión publicada: **v0.44** (abrir y compartir proyectos con un enlace).
+
+## v0.44 · Enlaces (hecho)
+
+- [x] `#p=` con el proyecto comprimido en el enlace y `?src=URL` para abrir un .json publicado.
+- [x] Botón «Enlace» que copia el enlace del proyecto.
+- [x] Skill pública en `loquellega/ezchema-skill` que entrega archivo y enlace.
+
 Cada entrega lleva un número nuevo; nunca se reutiliza uno.
 
 ## v0.42 · Legibilidad y nodos compactos (hecho)
@@ -23,7 +30,7 @@ Cada entrega lleva un número nuevo; nunca se reutiliza uno.
 - [x] **Mapa de píxeles**: hoja de PDF y PNG plantilla para el equipo de motion graphics, con cortes (esquinas, juntas) y zonas de blend marcadas.
 - [x] **Aviso de interferencias**: cuando un haz choca con un volumen o con otro proyector.
 
-## v0.44 · Plantillas de espacio
+## v0.45 · Plantillas de espacio
 
 - [ ] Lienzos en dos filas o mosaico (hoy solo en fila horizontal) y blending vertical.
 - [ ] Resolución también en la tarjeta `proj-*` del diagrama, sincronizada con el proyector en planta.
