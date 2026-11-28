@@ -1,0 +1,41 @@
+# Ezchema · Hoja de ruta
+
+Versión publicada: **v0.41** (Alchemy UI luminosa, Previz con proyectores, luces, pantallas y siluetas).
+Cada entrega lleva un número nuevo; nunca se reutiliza uno.
+
+## v0.42 · Legibilidad y nodos compactos
+
+- [ ] **Texto de hojas en tema oscuro.** Las hojas siempre son blancas: notas, rótulos de planta y textos de hoja deben usar tinta oscura fija, no el color del tema.
+- [ ] **Tres tamaños de nodo** (por nodo, por selección o para todo el diagrama):
+  - *Completo*: como hoy.
+  - *Compacto*: nombre + puertos de entrada y salida, sin datos secundarios.
+  - *Mínimo*: solo nombre; los puertos quedan como puntos en el borde y los cables siguen conectados.
+  - Se expande y contrae con doble clic o un botón en la esquina del nodo; el estado se guarda en el proyecto (`fold`).
+- [ ] **Escala de nodos por selección.** Seleccionar varios y reducir su escala (50–100 %) sin tocar la planta; campo `ns` por nodo.
+- [ ] **Encajar en hoja.** Botón que compacta o escala lo seleccionado para que entre en el marco carta vertical.
+
+## v0.43 · Cálculo de proyección completo
+
+- [ ] **Resolución del proyector** en `beamer` y `proj-*`: `resX`, `resY` (hoy solo hay `aspect`).
+- [ ] **Apuntar a una superficie**: `aim` con el id de un muro o volumen; Ezchema calcula `ang`, `dist` y centrado, y la Previz arranca enfocada.
+- [ ] **Blending entre proyectores**: grupo de proyectores con `blend` (% o px de traslape) y orden.
+- [ ] **Lienzo de entrada**: elemento que suma los proyectores del grupo y da el tamaño total en px, la proporción, las zonas de blend y la densidad (px/m) por superficie.
+- [ ] **Mapa de píxeles**: hoja de PDF y PNG plantilla para el equipo de motion graphics, con cortes (esquinas, juntas) y zonas de blend marcadas.
+- [ ] **Aviso de interferencias**: cuando un haz choca con un volumen o con otro proyector.
+
+## v0.44 · Plantillas de espacio
+
+- [ ] **Generador de cuarto**: largo × ancho × alto → piso y cuatro muros extruidos, listos para Previz.
+- [ ] Plantillas de escenario (caja negra, italiano, cámara negra) con medidas editables.
+
+## Skill `ezchema-proyeccion`
+
+- [ ] Recibe el espacio (medidas, superficies objetivo) y el equipo (throw ratio, resolución, lúmenes).
+- [ ] Calcula opciones de colocación con un script (no a ojo): distancia, tamaño de imagen, brillo aproximado (lux), densidad, blend y lienzo total en px.
+- [ ] Entrega un informe breve + un `.json` de Ezchema con muros extruidos y proyectores ya colocados y apuntados.
+- [ ] Se puede llamar desde `ezchema-borrador` y desde otros proyectos (aurigaQ, media server, metáforas visuales).
+
+## Pendientes fuera del código
+
+- [ ] Crear la etiqueta y release `v0.41` en GitHub.
+- [ ] Activar GitHub Pages (Settings → Pages → `main`, raíz).
