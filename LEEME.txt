@@ -1,4 +1,4 @@
-EZCHEMA v0.44
+EZCHEMA v0.45
 =============
 Maquetador de diagramas de montaje y señal para proyectos multimedia
 escénicos. Colección Alchemy of Meaning (Alquimia del Significado).
@@ -20,6 +20,10 @@ Contenido
   LEEME.txt              Este archivo.
   servidor/              Guardado privado en tu hosting (ver
                          servidor/LEEME-servidor.txt).
+
+Novedades v0.45
+  - Los enlaces que copia el botón "Enlace" fuera de tu host apuntan a
+    la dirección correcta: https://hectorcruz.com.mx/app/ezchema/
 
 Novedades v0.44
   - Botón "Enlace": copia un enlace que abre el proyecto en Ezchema. El
@@ -62,7 +66,7 @@ Uso sin conexión
   Abre index.html con doble clic en cualquier navegador moderno.
   Todo funciona sin internet salvo la Previz (vista 3D).
 
-Previz, vista 3D (nuevo en v0.30–v0.44)
+Previz, vista 3D (nuevo en v0.30–v0.45)
   Botones "Esquema | Previz" en la barra: cambian entre la planta y la
   previsualización 3D. Lee la planta: proyectores en planta,
   luminarias y formas del boceto. En el inspector de cada forma eliges

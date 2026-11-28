@@ -14,7 +14,7 @@ Parte de la colección Alchemy of Meaning (Alquimia del Significado). GPL-3.0.
 """
 import json, math, sys, copy, zlib, base64
 
-APP_URL = 'https://hectorcruz.com.mx/app/esquema/'
+APP_URL = 'https://hectorcruz.com.mx/app/ezchema/'
 
 def enlace(doc, base=APP_URL):
     """Enlace que abre el proyecto directo en Ezchema v0.44+: JSON compacto, deflate raw, base64url (#p=z.…)."""

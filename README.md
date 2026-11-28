@@ -1,12 +1,12 @@
 <img src="icon-512.png" width="96" alt="Ezchema">
 
-# EZCHEMA · v0.44
+# EZCHEMA · v0.45
 
 Maquetador libre de diagramas de montaje y señal, plantas a escala y previsualización 3D para proyectos multimedia escénicos: teatro, danza, música e instalación.
 
 Es un solo archivo HTML. Se abre en cualquier navegador, sin instalación ni cuenta, y funciona sin internet (salvo la Previz 3D, que carga three.js al abrirse). En iPad y iPhone se instala como app desde Safari (Compartir, Agregar a pantalla de inicio).
 
-**Usarlo en línea:** https://hectorcruz.com.mx/app/esquema/ · https://loquellega.github.io/ezchema/
+**Usarlo en línea:** https://hectorcruz.com.mx/app/ezchema/ · https://loquellega.github.io/ezchema/
 
 **Abrir y compartir con un enlace (v0.44):** el botón **Enlace** copia un enlace que abre el proyecto en Ezchema; el proyecto va comprimido dentro del enlace (`#p=…`) y no se guarda en ningún servidor. También abre un `.json` publicado con `?src=URL`.
 

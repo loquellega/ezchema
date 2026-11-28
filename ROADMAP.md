@@ -1,6 +1,6 @@
 # Ezchema · Hoja de ruta
 
-Versión publicada: **v0.44** (abrir y compartir proyectos con un enlace).
+Versión publicada: **v0.45** (dirección pública corregida: hectorcruz.com.mx/app/ezchema/). v0.44: abrir y compartir proyectos con un enlace.
 
 ## v0.44 · Enlaces (hecho)
 
@@ -30,7 +30,7 @@ Cada entrega lleva un número nuevo; nunca se reutiliza uno.
 - [x] **Mapa de píxeles**: hoja de PDF y PNG plantilla para el equipo de motion graphics, con cortes (esquinas, juntas) y zonas de blend marcadas.
 - [x] **Aviso de interferencias**: cuando un haz choca con un volumen o con otro proyector.
 
-## v0.45 · Plantillas de espacio
+## v0.46 · Plantillas de espacio
 
 - [ ] Lienzos en dos filas o mosaico (hoy solo en fila horizontal) y blending vertical.
 - [ ] Resolución también en la tarjeta `proj-*` del diagrama, sincronizada con el proyector en planta.
