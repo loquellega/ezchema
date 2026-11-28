@@ -1,0 +1,14 @@
+{
+ "proyecto": {"nombre": "Cuarto de esquina 5 × 5", "disenador": "Héctor Cruz Juárez", "fecha": "2026-11-28", "version": "borrador 2"},
+ "cuarto": {"ancho": 5, "fondo": 5, "alto": 3.2},
+ "configuracion": "esquina",
+ "proyector": {"modelo": "Epson 1080p", "res": [1920, 1080], "aspect": "16:9", "trMin": 1.2, "trMax": 1.45, "lm": 3000, "alturaLente": 3.0},
+ "holguraTrasera": 0.5,
+ "imagenArriba": 2.95,
+ "fuente": {"key": "pc", "t": "tower", "label": "Computadora con Isadora", "modelo": "HP", "salida": "DP", "notas": "Modelo por confirmar. Dos salidas DisplayPort a los proyectores."},
+ "software": ["sw-isadora"],
+ "conversor": {"label": "Convertidor DP a HDMI", "de": "DP", "a": "HDMI"},
+ "montaje": {"label": "Soporte de techo para proyector"},
+ "corriente": {"label": "Multicontacto", "notas": "Llevar corriente al techo: extensión hasta cada proyector."},
+ "provee": "Producción"
+}

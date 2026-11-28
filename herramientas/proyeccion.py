@@ -95,21 +95,45 @@ def build(cfg, R):
     # figuras de escala: una al centro (fuera del haz) y una cerca del muro A (dentro de la zona de sombra)
     nodes.append(fig('f-1', 'f-mujer2', 'mujer', round(x0 + A * .55, 1), round(y0 + F * .62, 1), 1.62, 'Público 1.62 m'))
     nodes.append(fig('f-2', 'f-hombre', 'hombre', round(x0 + A * .58, 1), round(y0 + 1.0 * S, 1), 1.72, 'Público 1.72 m'))
-    # diagrama de señal (hoja 1)
-    srv = card('n-srv', 'mediaserver', 'server', 200, 480, cfg.get('fuente', 'Media server'), cfg.get('fuenteModelo', ''), [], [f'HDMI {k + 1}' for k in range(len(projs))], provee='Producción')
-    nodes.append(srv)
+    # diagrama de señal (hoja 1): columnas en el orden del lienzo (izquierda a derecha)
+    F = cfg.get('fuente', {}); F = {'label': F} if isinstance(F, str) else F
+    sal = F.get('salida', 'HDMI'); CV = cfg.get('conversor'); mont = cfg.get('montaje'); pwr = cfg.get('corriente')
+    orden = sorted(projs, key=lambda q: q[5].get('cvo', 0)); nP = len(orden)
+    colx = lambda k: 20 + k * 360 if nP <= 2 else 20 + k * (700 // max(1, nP - 1))
+    fy = 560 if CV else 460
+    src_ins = ['Corriente'] if pwr else []
+    nodes.append(card('n-srv', F.get('key', 'mediaserver'), F.get('t', 'server'), 200, fy, F.get('label', 'Media server'), F.get('modelo', cfg.get('fuenteModelo', '')), src_ins, [f'{sal} {k + 1}' for k in range(nP)], provee=F.get('provee', 'Producción'), notes=F.get('notas', '')))
+    SW = {'sw-isadora': 'Isadora', 'sw-touchdesigner': 'TouchDesigner', 'sw-resolumearena': 'Resolume Arena', 'sw-madmapper': 'MadMapper', 'sw-qlab': 'QLab', 'sw-pixera': 'PIXERA'}
+    for k, sk in enumerate(cfg.get('software', [])):
+        nodes.append(node(id=f'n-sw{k}', key=sk, cls='software', t='software', x=470, y=fy + 10 + k * 70, label=SW.get(sk, sk), model=cfg.get('softwareVersion', ''), provee='Producción'))
     walls = {'A': C['ancho'], 'B': C['fondo']}
-    for k, (tag, lab, *_r) in enumerate(projs):
-        cx = 20 + (k % 2) * 360 + (k // 2) * 0
-        nodes.append(card('n-p' + tag, 'proj-std', 'projector', cx, 320 + (k // 2) * 140, lab.split(' · ')[0], P.get('modelo', ''), ['HDMI'], ['Lente'], lens='std', trMin=R['trMin'], trMax=R['trMax'], lm=R['lm'], provee=cfg.get('provee', '')))
-        cables.append({'id': f'c{k + 1}', 'a': {'n': 'n-srv', 's': 'out', 'i': k}, 'b': {'n': 'n-p' + tag, 's': 'in', 'i': 0}, 'label': '', 'len': cfg.get('largoCable', ''), 'provee': 'Producción'})
-    muros = ['A', 'B'] if R['modo'] == 'esquina' else ['A']
+    for k, (tag, lab, *_r) in enumerate(orden):
+        cx = colx(k)
+        nodes.append(card('n-p' + tag, 'proj-std', 'projector', cx, 300, lab.split(' · ')[0], P.get('modelo', ''), ['HDMI'] + (['Corriente'] if pwr else []), ['Lente'], lens='std', trMin=R['trMin'], trMax=R['trMax'], lm=R['lm'], provee=cfg.get('provee', ''), notes=f"Colgado de techo e invertido, lente a {R['h3']:g} m; enfocado a su muro a {R['d']:g} m."))
+        if CV:
+            nodes.append(card('n-cv' + tag, 'adapter', 'adapter', cx, 450, CV.get('label', 'Convertidor'), CV.get('modelo', ''), [CV.get('de', sal)], [CV.get('a', 'HDMI')], provee=CV.get('provee', 'Producción'), fold='c'))
+            cables.append({'id': f'c{k + 1}', 'a': {'n': 'n-srv', 's': 'out', 'i': k}, 'b': {'n': 'n-cv' + tag, 's': 'in', 'i': 0}, 'label': '', 'len': CV.get('largoEntrada', ''), 'provee': 'Producción'})
+            cables.append({'id': f'c{k + 1}b', 'a': {'n': 'n-cv' + tag, 's': 'out', 'i': 0}, 'b': {'n': 'n-p' + tag, 's': 'in', 'i': 0}, 'label': '', 'len': cfg.get('largoCable', ''), 'provee': 'Producción'})
+        else:
+            cables.append({'id': f'c{k + 1}', 'a': {'n': 'n-srv', 's': 'out', 'i': k}, 'b': {'n': 'n-p' + tag, 's': 'in', 'i': 0}, 'label': '', 'len': cfg.get('largoCable', ''), 'provee': 'Producción'})
+    muros = ['B', 'A'] if R['modo'] == 'esquina' else ['A']
     for j, m in enumerate(muros):
-        nodes.append(node(id='n-m' + m, key='gen-surf', cls='surface', t='rear', x=20 + j * 360, y=160, label=f'Muro {m}', mat='Zona de imagen, muro blanco mate', sw=(R['W'] if R['modo'] == 'esquina' else r2(R['W'] * (R['n'] - (R['n'] - 1) * cfg.get('blend', 0.15)))), sh=R['H'], notes=f"Muro de {walls[m]:g} × {C['alto']:g} m", ins=['Proyección'] * (1 if R['modo'] == 'esquina' else R['n']), provee='Teatro / venue'))
+        nodes.append(node(id='n-m' + m, key='gen-surf', cls='surface', t='rear', x=colx(j) if R['modo'] == 'esquina' else 200, y=160, label=f'Muro {m}', mat='Zona de imagen, muro blanco mate', sw=(R['W'] if R['modo'] == 'esquina' else r2(R['W'] * (R['n'] - (R['n'] - 1) * cfg.get('blend', 0.15)))), sh=R['H'], notes=f"Muro de {walls[m]:g} × {C['alto']:g} m", ins=['Proyección'] * (1 if R['modo'] == 'esquina' else R['n']), provee='Teatro / venue'))
     for k, (tag, *_r) in enumerate(projs):
         m = tag if R['modo'] == 'esquina' else 'A'; i = 0 if R['modo'] == 'esquina' else k
         cables.append({'id': f'h{k + 1}', 'a': {'n': 'n-p' + tag, 's': 'out', 'i': 0}, 'b': {'n': 'n-m' + m, 's': 'in', 'i': i}, 'label': '', 'len': '', 'provee': '', 'dist': R['d']})
-    nodes.append(node(id='n-op', key='op-video', cls='person', t='person', x=200, y=640, label='Operación de video'))
+    yb = fy + 140
+    if pwr:
+        nC = nP + 1
+        nodes.append(card('n-pwr', 'e-multi', 'strip', 20, yb, pwr.get('label', 'Multicontacto') if isinstance(pwr, dict) else 'Multicontacto', '', ['Clavija'], [f'Contacto {k + 1}' for k in range(nC)], provee='Producción', notes=(pwr.get('notas', '') if isinstance(pwr, dict) else '')))
+        for k, (tag, *_r) in enumerate(orden):
+            cables.append({'id': f'e{k + 1}', 'a': {'n': 'n-pwr', 's': 'out', 'i': k}, 'b': {'n': 'n-p' + tag, 's': 'in', 'i': 1}, 'label': '', 'len': (pwr.get('largo', '') if isinstance(pwr, dict) else ''), 'provee': 'Producción'})
+        cables.append({'id': 'e0', 'a': {'n': 'n-pwr', 's': 'out', 'i': nP}, 'b': {'n': 'n-srv', 's': 'in', 'i': 0}, 'label': '', 'len': 2, 'provee': 'Producción'})
+    if mont:
+        ml = mont if isinstance(mont, dict) else {}
+        nodes.append(node(id='n-mnt', key='mount', cls='rigging', t='mount', x=380, y=yb, label=ml.get('label', 'Soporte de techo para proyector'), model=ml.get('modelo', ''), qty=nP, provee=ml.get('provee', 'Producción'), notes=ml.get('notas', 'Soporte universal invertido, con ajuste de inclinación y giro para enfocar a cada muro.'), fold='c'))
+        nodes.append(node(id='n-seg', key='safety', cls='rigging', t='safety', x=380, y=yb + 70, label='Cable de seguridad', qty=nP, provee=ml.get('provee', 'Producción'), fold='c'))
+    nodes.append(node(id='n-op', key='op-video', cls='person', t='person', x=20 if pwr else 380, y=(yb + 115 if pwr else yb + 140) if (pwr or mont) else fy + 150, label='Operación de video', **({'fold': 'c'} if (pwr or mont) else {})))
     txt = (f"# {pr.get('nombre', 'Proyección')}\n{R['n']} proyectores {R['resX']} × {R['resY']}, {R['lm']:.0f} lm, throw {R['trMin']:g}–{R['trMax']:g}:1.\n"
            f"- Lienzo de entrada: {R['canvasW']} × {R['canvasH']} px ({R['ratioTxt']}, {R['ratio']:g}:1)\n"
            + (f"- Esquina en x = {R['resX']} · izquierda muro B, derecha muro A\n" if R['modo'] == 'esquina' else f"- Blending: {R['overlap']} px entre proyectores\n")
@@ -130,7 +154,8 @@ def build(cfg, R):
     proj = {"nombre": pr.get('nombre', 'Proyección'), "compania": pr.get('compania', ''), "disenador": pr.get('disenador', 'Héctor Cruz Juárez'), "venue": pr.get('venue', ''), "fecha": pr.get('fecha', ''), "version": pr.get('version', 'borrador 1'), "contacto": "", "logo": "",
             "descripcion": pr.get('descripcion') or (f"Cuarto de {C['ancho']:g} × {C['fondo']:g} m con muros de {C['alto']:g} m. {R['n']} proyectores de {R['lm']:.0f} lúmenes y {R['resX']} × {R['resY']} px, colgados de techo e invertidos, con la lente a {R['h3']:g} m. "
              + (f"Cada proyector va de frente a su muro, a {R['d']:g} m, y las dos imágenes se juntan en la esquina sin blending. " if R['modo'] == 'esquina' else f"Los proyectores van lado a lado frente al muro A, a {R['d']:g} m, con {R['overlap']} px de blending. ")
-             + f"Cada imagen mide {R['W']:g} × {R['H']:g} m (de {R['bottom']:g} a {R['top']:g} m de altura). El contenido se entrega en un lienzo de {R['canvasW']} × {R['canvasH']} px. Brillo aproximado de {R['lux']} lux sobre muro blanco; el cuarto debe estar oscuro. Cerca de los muros proyectados (a menos de {R['sombra']:g} m) una persona de pie corta el haz y proyecta sombra.")}
+             + f"Cada imagen mide {R['W']:g} × {R['H']:g} m (de {R['bottom']:g} a {R['top']:g} m de altura). El contenido se entrega en un lienzo de {R['canvasW']} × {R['canvasH']} px. Brillo aproximado de {R['lux']} lux sobre muro blanco; el cuarto debe estar oscuro. Cerca de los muros proyectados (a menos de {R['sombra']:g} m) una persona de pie corta el haz y proyecta sombra."
+             + (f" La señal sale de {F.get('label', 'la computadora')}" + (f" ({F['modelo']})" if F.get('modelo') else '') + f" por {sal}" + (f" y pasa por un {CV.get('label', 'convertidor')} para cada proyector" if CV else '') + '.' + (f" Software: {', '.join(SW.get(k, k) for k in cfg.get('software', []))}." if cfg.get('software') else '') + (' Cada proyector va en soporte de techo con cable de seguridad, enfocado a su muro.' if mont else '') + (' Requiere corriente en el techo para los proyectores.' if pwr else '')))}
     pages = [{"id": "pg1", "size": "carta", "orient": "v", "title": "Hoja 1 · Señal", "x": -40, "y": -60},
              {"id": "pg2", "size": "carta", "orient": "v", "title": "Hoja 2 · Planta", "x": 900, "y": -60},
              {"id": "pg3", "size": "carta", "orient": "v", "title": "Hoja 3 · Lienzo", "x": 1840, "y": -60}]

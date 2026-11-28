@@ -12,7 +12,7 @@ Configuraciones (`"configuracion"`):
 - `esquina`: un proyector por muro, de frente; las imágenes se juntan en la esquina, sin blending.
 - `muro`: `n` proyectores lado a lado sobre el muro A, con `blend` (fracción del ancho de una imagen, por ejemplo 0.15).
 
-Campos de `config.json` (ver `ejemplos/cuarto-esquina-5x5-config.json`):
+Campos de `config.json` (ver `ejemplos/cuarto-esquina-5x5-config.json` y `ejemplos/cuarto-esquina-5x5-isadora-config.json`):
 
 | Campo | Qué es |
 |---|---|
@@ -25,5 +25,10 @@ Campos de `config.json` (ver `ejemplos/cuarto-esquina-5x5-config.json`):
 | `imagenArriba` | Altura del borde superior de la imagen (m); calcula el lens shift |
 | `n`, `blend` | Solo para `muro` |
 | `proyecto` | `nombre`, `compania`, `venue`, `fecha`, `version`, `descripcion` |
+| `fuente` | Texto, o `{key, t, label, modelo, salida, notas}`: por ejemplo `{"key":"pc","t":"tower","label":"Computadora con Isadora","modelo":"HP","salida":"DP"}` |
+| `software` | Claves del catálogo, por ejemplo `["sw-isadora"]` |
+| `conversor` | `{label, de, a}`: un convertidor por proyector, por ejemplo DP a HDMI |
+| `montaje` | `{label}`: soportes de techo y cables de seguridad (uno por proyector) |
+| `corriente` | `{label, notas, largo}`: multicontacto con un contacto por proyector y otro para la fuente |
 
 La misma lógica vive en la skill `ezchema-proyeccion`.
