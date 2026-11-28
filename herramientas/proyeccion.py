@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ezchema · cálculo de proyección para un cuarto + borrador .json (formato v: 4).
+"""Ezchema · cálculo de proyección para un cuarto + borrador .json (formato v: 4, Ezchema v0.43 o más nuevo).
 
 Uso:  python3 proyeccion.py config.json  salida-base
 Escribe salida-base.json (proyecto de Ezchema) y salida-base.md (informe).
@@ -68,8 +68,8 @@ def note(i, x, y, text, w=520): return node(id=i, key='note', cls='note', t='not
 def rect(i, x, y, w, h, text, m3='piso', fillOp=7, tc='#60666E', **k):
     return node(id=i, key='sp-stage', cls='shape', t='shrect', x=x, y=y, label=text, shape='rect', w=w, h=h, sides=6, fill='#141517', fillOp=fillOp, stroke='#141517', strokeOp=70, sw=1.5, dash=False, head='none', dim=False, text=text, fs=13, tc=tc, m3=m3, noList=True, **k)
 def wall(i, x, y, w, h, text, alto): return node(id=i, key='sh-line', cls='shape', t='shline', x=x, y=y, label=text, shape='line', w=w, h=h, sides=6, fill='#141517', fillOp=0, stroke='#141517', strokeOp=85, sw=3, dash=False, head='none', dim=False, text=text, fs=11, tc='#141517', m3='muro', z3=0, h3=alto, noList=True)
-def beamer(i, x, y, ang, label, R, P):
-    return node(id=i, key='beamer', cls='beamer', t='beamer', x=x, y=y, label=label, model=P.get('modelo', ''), noList=True, lens='std', trMin=R['trMin'], trMax=R['trMax'], zoom=R['zoom'], lm=R['lm'], dist=R['d'], ang=ang, bw=0.4, bd=BD, aspect=P.get('aspect', '16:9'), h3=R['h3'], tilt=0, lsv=R['lsv'], lsh=0)
+def beamer(i, x, y, ang, label, R, P, **k):
+    return node(**k, id=i, key='beamer', cls='beamer', t='beamer', x=x, y=y, label=label, model=P.get('modelo', ''), noList=True, lens='std', trMin=R['trMin'], trMax=R['trMax'], zoom=R['zoom'], lm=R['lm'], dist=R['d'], ang=ang, bw=0.4, bd=BD, aspect=P.get('aspect', '16:9'), h3=R['h3'], tilt=0, lsv=R['lsv'], lsh=0, resX=R['resX'], resY=R['resY'])
 def card(i, key, t, x, y, label, model, ins, outs, **k): return node(id=i, key=key, cls='device', t=t, x=x, y=y, label=label, model=model, ins=ins, outs=outs, **k)
 def fig(i, key, fk, x, y, alt, label): return node(id=i, key=key, cls='fig', t='fig', x=x, y=y, label=label, fk=fk, alt=alt, ang=0, noList=True)
 BD = 0.35   # fondo del cuerpo del proyector en planta (m)
@@ -86,12 +86,12 @@ def build(cfg, R):
     d, W = R['d'] * S, R['W'] * S; bd2 = BD * S / 2
     projs = []
     if R['modo'] == 'esquina':
-        projs.append(('A', 'Proyector A · muro A', x0 + W / 2, y0 + d + bd2, 0))
-        projs.append(('B', 'Proyector B · muro B', x0 + d + bd2, y0 + W / 2, 270))
+        projs.append(('A', 'Proyector A · muro A', x0 + W / 2, y0 + d + bd2, 0, dict(aim='s-mA', cvg='Principal', cvo=2, blend=0)))
+        projs.append(('B', 'Proyector B · muro B', x0 + d + bd2, y0 + W / 2, 270, dict(aim='s-mB', cvg='Principal', cvo=1, blend=0)))
     else:
         step = R['W'] * (1 - cfg.get('blend', 0.15)) * S; total = R['W'] * S + step * (R['n'] - 1); start = x0 + (A - total) / 2 + W / 2
-        for k in range(R['n']): projs.append((chr(65 + k), f'Proyector {k + 1} · muro A', start + k * step, y0 + d + bd2, 0))
-    for tag, lab, x, y, ang in projs: nodes.append(beamer('b-' + tag, round(x, 1), round(y, 1), ang, lab, R, P))
+        for k in range(R['n']): projs.append((chr(65 + k), f'Proyector {k + 1} · muro A', start + k * step, y0 + d + bd2, 0, dict(aim='s-mA', cvg='Principal', cvo=k + 1, blend=R['overlap'] if k else 0)))
+    for tag, lab, x, y, ang, extra in projs: nodes.append(beamer('b-' + tag, round(x, 1), round(y, 1), ang, lab, R, P, **extra))
     # figuras de escala: una al centro (fuera del haz) y una cerca del muro A (dentro de la zona de sombra)
     nodes.append(fig('f-1', 'f-mujer2', 'mujer', round(x0 + A * .55, 1), round(y0 + F * .62, 1), 1.62, 'Público 1.62 m'))
     nodes.append(fig('f-2', 'f-hombre', 'hombre', round(x0 + A * .58, 1), round(y0 + 1.0 * S, 1), 1.72, 'Público 1.72 m'))

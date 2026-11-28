@@ -271,6 +271,10 @@
    "ins": [],
    "outs": [],
    "layer": "L1",
+   "aim": "s-mA",
+   "cvg": "Principal",
+   "cvo": 2,
+   "blend": 0,
    "id": "b-A",
    "key": "beamer",
    "cls": "beamer",
@@ -292,7 +296,9 @@
    "h3": 3.0,
    "tilt": 0,
    "lsv": -52,
-   "lsh": 0
+   "lsh": 0,
+   "resX": 1920,
+   "resY": 1080
   },
   {
    "model": "Epson 1080p",
@@ -303,6 +309,10 @@
    "ins": [],
    "outs": [],
    "layer": "L1",
+   "aim": "s-mB",
+   "cvg": "Principal",
+   "cvo": 1,
+   "blend": 0,
    "id": "b-B",
    "key": "beamer",
    "cls": "beamer",
@@ -324,7 +334,9 @@
    "h3": 3.0,
    "tilt": 0,
    "lsv": -52,
-   "lsh": 0
+   "lsh": 0,
+   "resX": 1920,
+   "resY": 1080
   },
   {
    "model": "",

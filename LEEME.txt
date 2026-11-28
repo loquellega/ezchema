@@ -1,4 +1,4 @@
-EZCHEMA v0.42
+EZCHEMA v0.43
 =============
 Maquetador de diagramas de montaje y señal para proyectos multimedia
 escénicos. Colección Alchemy of Meaning (Alquimia del Significado).
@@ -21,6 +21,21 @@ Contenido
   servidor/              Guardado privado en tu hosting (ver
                          servidor/LEEME-servidor.txt).
 
+Novedades v0.43
+  - Proyector en planta con resolución (ancho y alto en px); la
+    proporción de la imagen sale de ella.
+  - "Apuntar a un muro": el proyector queda de frente al muro elegido y
+    la distancia se calcula sola, aunque lo muevas. Botones para dejar la
+    imagen al inicio, centrada o al final del muro (justo en la esquina).
+  - Lienzo de entrada: los proyectores con el mismo nombre de lienzo se
+    suman en orden, con blending en px. Da el tamaño total, la
+    proporción, las esquinas y la densidad (px/m) de cada uno.
+  - Mapa de píxeles para motion graphics: PNG plantilla a resolución
+    completa (cortes, esquinas con margen de seguridad, zonas de blend,
+    retícula) y hoja carta con el lienzo a escala.
+  - Revisión: avisa cuando un proyector o un volumen se atraviesa en el
+    haz de otro.
+
 Novedades v0.42
   - Tarjetas plegables: completa, compacta (nombre y puertos) o mínima
     (solo el nombre; los puertos quedan como puntos y los cables siguen
@@ -38,7 +53,7 @@ Uso sin conexión
   Abre index.html con doble clic en cualquier navegador moderno.
   Todo funciona sin internet salvo la Previz (vista 3D).
 
-Previz, vista 3D (nuevo en v0.30–v0.42)
+Previz, vista 3D (nuevo en v0.30–v0.43)
   Botones "Esquema | Previz" en la barra: cambian entre la planta y la
   previsualización 3D. Lee la planta: proyectores en planta,
   luminarias y formas del boceto. En el inspector de cada forma eliges

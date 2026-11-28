@@ -1,6 +1,6 @@
 # Ezchema · Hoja de ruta
 
-Versión publicada: **v0.42** (tarjetas plegables y escala, encajar en hoja, tinta de papel en tema oscuro).
+Versión publicada: **v0.43** (resolución, apuntar a un muro, lienzo de entrada con blending, mapa de píxeles, aviso de haces bloqueados).
 Cada entrega lleva un número nuevo; nunca se reutiliza uno.
 
 ## v0.42 · Legibilidad y nodos compactos (hecho)
@@ -14,16 +14,19 @@ Cada entrega lleva un número nuevo; nunca se reutiliza uno.
 - [x] **Escala de nodos por selección.** Seleccionar varios y reducir su escala (50–100 %) sin tocar la planta; campo `ns` por nodo.
 - [x] **Encajar en hoja.** Botón que compacta o escala lo seleccionado para que entre en el marco carta vertical.
 
-## v0.43 · Cálculo de proyección completo
+## v0.43 · Cálculo de proyección completo (hecho)
 
-- [ ] **Resolución del proyector** en `beamer` y `proj-*`: `resX`, `resY` (hoy solo hay `aspect`).
-- [ ] **Apuntar a una superficie**: `aim` con el id de un muro o volumen; Ezchema calcula `ang`, `dist` y centrado, y la Previz arranca enfocada.
-- [ ] **Blending entre proyectores**: grupo de proyectores con `blend` (% o px de traslape) y orden.
-- [ ] **Lienzo de entrada**: elemento que suma los proyectores del grupo y da el tamaño total en px, la proporción, las zonas de blend y la densidad (px/m) por superficie.
-- [ ] **Mapa de píxeles**: hoja de PDF y PNG plantilla para el equipo de motion graphics, con cortes (esquinas, juntas) y zonas de blend marcadas.
-- [ ] **Aviso de interferencias**: cuando un haz choca con un volumen o con otro proyector.
+- [x] **Resolución del proyector** en el proyector en planta (`beamer`): `resX`, `resY`. Pendiente: llevarla también a la tarjeta `proj-*`.
+- [x] **Apuntar a una superficie**: `aim` con el id de un muro o volumen; Ezchema calcula `ang` y `dist` y lo mantiene perpendicular; botones para alinear la imagen al inicio, centro o final del muro.
+- [x] **Blending entre proyectores**: `cvg` (lienzo), `cvo` (orden) y `blend` (px de traslape con el anterior). Por ahora en fila horizontal.
+- [x] **Lienzo de entrada**: elemento que suma los proyectores del grupo y da el tamaño total en px, la proporción, las zonas de blend y la densidad (px/m) por superficie.
+- [x] **Mapa de píxeles**: hoja de PDF y PNG plantilla para el equipo de motion graphics, con cortes (esquinas, juntas) y zonas de blend marcadas.
+- [x] **Aviso de interferencias**: cuando un haz choca con un volumen o con otro proyector.
 
 ## v0.44 · Plantillas de espacio
+
+- [ ] Lienzos en dos filas o mosaico (hoy solo en fila horizontal) y blending vertical.
+- [ ] Resolución también en la tarjeta `proj-*` del diagrama, sincronizada con el proyector en planta.
 
 - [ ] **Generador de cuarto**: largo × ancho × alto → piso y cuatro muros extruidos, listos para Previz.
 - [ ] Plantillas de escenario (caja negra, italiano, cámara negra) con medidas editables.

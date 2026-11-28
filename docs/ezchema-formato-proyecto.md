@@ -1,7 +1,7 @@
 # Ezchema · Formato de proyecto para generar borradores
 
 **Para:** el skill que convierte el análisis de un texto (obra, guion, dramaturgia) en un proyecto multimedia de Ezchema.
-**Versión de Ezchema:** v0.42 · Formato de documento `v: 4` · Colección Alchemy of Meaning (Alquimia del Significado), hectorcruz.com.mx.
+**Versión de Ezchema:** v0.43 · Formato de documento `v: 4` · Colección Alchemy of Meaning (Alquimia del Significado), hectorcruz.com.mx.
 
 ## 0. Cambios para el skill desde la versión anterior de este documento
 
@@ -10,6 +10,7 @@
 3. **Descripción del proyecto:** un solo párrafo, 600–1500 caracteres. La lista técnica la muestra completa hasta unas 24 líneas.
 4. **Acomodo actualizado** para hojas verticales (3.2) y ejemplo nuevo (11).
 5. **Tarjetas plegadas y escala (v0.42).** En proyectos con muchos equipos usa `fold: "c"` (compacta) en tarjetas secundarias y `ns` (0.55–1) para que el diagrama de señal quepa en una hoja carta (ver 5.2).
+6. **Proyección completa (v0.43).** El `beamer` acepta resolución (`resX`, `resY`), muro al que apunta (`aim`) y lienzo de entrada (`cvg`, `cvo`, `blend`). Para cálculos de cuartos y muros usa la skill `ezchema-proyeccion` (script `herramientas/proyeccion.py`).
 
 ## 1. Qué produce el skill
 
@@ -191,6 +192,10 @@ Calcula la imagen con el throw ratio y alimenta la Previz.
 - **En planta:** `dist` (m, distancia horizontal a la imagen), `ang` (dirección), `zoom` (0–100), `lens`, `trMin`, `trMax`, `lm`, `aspect` (`16:9`, `16:10` o `4:3`).
 - **En la Previz:** `h3` (altura de la lente en m), `tilt` (inclinación en grados, positivo hacia arriba), `lsv` y `lsh` (lens shift vertical y horizontal en %).
 - **Contenido:** `src3` puede ser `patron`, `imagen` o `video`. `img3` es un dataURL JPG de 2048 px como máximo. El video no se guarda.
+- **Resolución (v0.43):** `resX`, `resY` en px (por ejemplo 1920 y 1080). Si están, la proporción de la imagen sale de ellas y `aspect` se ignora.
+- **Apuntar (v0.43):** `aim` = `id` de un muro (`sh-line` o path abierto con `m3: "muro"`). Ezchema mantiene el proyector perpendicular a ese muro y calcula `ang` y `dist` desde la posición `x`, `y`; basta colocar el proyector frente al muro. Para que la imagen arranque en una esquina, el centro del proyector va a medio ancho de imagen del extremo del muro.
+- **Lienzo de entrada (v0.43):** `cvg` (nombre del lienzo; mismo texto en los proyectores que forman una sola imagen), `cvo` (orden de izquierda a derecha, 1, 2, 3…) y `blend` (px de traslape con el proyector anterior; 0 en esquinas). Ezchema suma el lienzo total, marca esquinas y zonas de blending, y genera la hoja del mapa y el PNG plantilla para motion.
+- **Revisión (v0.43):** avisa si otro proyector o un volumen (`m3: "vol"`) queda dentro del haz y a su altura.
 
 ### 5.6 Luminaria (`lum`, claves `l-*`)
 Va a escala en la planta, con haz y huella; en la Previz da luz real en los estilos Sala y Render.
