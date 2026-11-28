@@ -6,7 +6,11 @@ Maquetador libre de diagramas de montaje y señal, plantas a escala y previsuali
 
 Es un solo archivo HTML. Se abre en cualquier navegador, sin instalación ni cuenta, y funciona sin internet (salvo la Previz 3D, que carga three.js al abrirse). En iPad y iPhone se instala como app desde Safari (Compartir, Agregar a pantalla de inicio).
 
-**Usarlo en línea:** https://loquellega.github.io/ezchema/
+**Usarlo en línea:** https://hectorcruz.com.mx/app/esquema/ · https://loquellega.github.io/ezchema/
+
+**Abrir y compartir con un enlace (v0.44):** el botón **Enlace** copia un enlace que abre el proyecto en Ezchema; el proyecto va comprimido dentro del enlace (`#p=…`) y no se guarda en ningún servidor. También abre un `.json` publicado con `?src=URL`.
+
+**Skill para Claude:** [loquellega/ezchema-skill](https://github.com/loquellega/ezchema-skill) arma proyectos de Ezchema desde una conversación (borrador del dispositivo o proyección en un espacio) y entrega el archivo y el enlace para abrirlo.
 
 ![Esquema: diagrama de señal y planta en hojas carta verticales](docs/capturas/01-esquema.png)
 
@@ -59,6 +63,7 @@ Colección Alchemy of Meaning (Alquimia del Significado).
 - 3D Previz: projected image or video with corner editor, fixtures that cast light, Sketch, Mapping, Venue and Render styles, move/rotate/scale gizmo and captures placed on sheets.
 - Automatic review and technical list (optional glossary) exported to vector PDF, Word (.docx) and CSV.
 - Open `.json` format, documented in `docs/ezchema-formato-proyecto.md`.
+- Share a project as a link (**Link** button; the project travels compressed after `#p=`) or open a published `.json` with `?src=URL`. Claude skill: [loquellega/ezchema-skill](https://github.com/loquellega/ezchema-skill).
 
 Since v0.41 the interface uses the luminous version of **Alchemy UI**, the collection's style.
 
