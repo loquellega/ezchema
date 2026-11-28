@@ -1,18 +1,18 @@
 # Ezchema · Hoja de ruta
 
-Versión publicada: **v0.41** (Alchemy UI luminosa, Previz con proyectores, luces, pantallas y siluetas).
+Versión publicada: **v0.42** (tarjetas plegables y escala, encajar en hoja, tinta de papel en tema oscuro).
 Cada entrega lleva un número nuevo; nunca se reutiliza uno.
 
-## v0.42 · Legibilidad y nodos compactos
+## v0.42 · Legibilidad y nodos compactos (hecho)
 
-- [ ] **Texto de hojas en tema oscuro.** Las hojas siempre son blancas: notas, rótulos de planta y textos de hoja deben usar tinta oscura fija, no el color del tema.
-- [ ] **Tres tamaños de nodo** (por nodo, por selección o para todo el diagrama):
+- [x] **Texto de hojas en tema oscuro.** Las hojas siempre son blancas: notas, rótulos de planta y textos de hoja deben usar tinta oscura fija, no el color del tema.
+- [x] **Tres tamaños de nodo** (por nodo, por selección o para todo el diagrama):
   - *Completo*: como hoy.
   - *Compacto*: nombre + puertos de entrada y salida, sin datos secundarios.
   - *Mínimo*: solo nombre; los puertos quedan como puntos en el borde y los cables siguen conectados.
-  - Se expande y contrae con doble clic o un botón en la esquina del nodo; el estado se guarda en el proyecto (`fold`).
-- [ ] **Escala de nodos por selección.** Seleccionar varios y reducir su escala (50–100 %) sin tocar la planta; campo `ns` por nodo.
-- [ ] **Encajar en hoja.** Botón que compacta o escala lo seleccionado para que entre en el marco carta vertical.
+  - Se expande y contrae desde el inspector, el menú contextual o la tecla C; el estado se guarda en el proyecto (`fold`).
+- [x] **Escala de nodos por selección.** Seleccionar varios y reducir su escala (50–100 %) sin tocar la planta; campo `ns` por nodo.
+- [x] **Encajar en hoja.** Botón que compacta o escala lo seleccionado para que entre en el marco carta vertical.
 
 ## v0.43 · Cálculo de proyección completo
 

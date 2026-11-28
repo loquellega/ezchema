@@ -1,4 +1,4 @@
-EZCHEMA v0.41
+EZCHEMA v0.42
 =============
 Maquetador de diagramas de montaje y señal para proyectos multimedia
 escénicos. Colección Alchemy of Meaning (Alquimia del Significado).
@@ -21,11 +21,24 @@ Contenido
   servidor/              Guardado privado en tu hosting (ver
                          servidor/LEEME-servidor.txt).
 
+Novedades v0.42
+  - Tarjetas plegables: completa, compacta (nombre y puertos) o mínima
+    (solo el nombre; los puertos quedan como puntos y los cables siguen
+    conectados). Desde el inspector, el menú contextual, la selección
+    múltiple o la tecla C. En Proyecto: plegar todas.
+  - Escala por tarjeta (100, 85, 70 y 55 %), sola o en grupo.
+  - "Encajar en la hoja": reduce las tarjetas (y si hace falta las
+    compacta) para que quepan en el área útil de la hoja carta. Desde la
+    hoja, la selección múltiple o el menú contextual.
+  - Tema oscuro: lo que cae dentro de una hoja (notas, rótulos de planta,
+    tarjetas y cables) se dibuja con tinta de papel; ya no sale blanco
+    sobre blanco, ni en pantalla ni en el PDF.
+
 Uso sin conexión
   Abre index.html con doble clic en cualquier navegador moderno.
   Todo funciona sin internet salvo la Previz (vista 3D).
 
-Previz, vista 3D (nuevo en v0.30–v0.41)
+Previz, vista 3D (nuevo en v0.30–v0.42)
   Botones "Esquema | Previz" en la barra: cambian entre la planta y la
   previsualización 3D. Lee la planta: proyectores en planta,
   luminarias y formas del boceto. En el inspector de cada forma eliges

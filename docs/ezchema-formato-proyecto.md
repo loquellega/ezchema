@@ -1,7 +1,7 @@
 # Ezchema · Formato de proyecto para generar borradores
 
 **Para:** el skill que convierte el análisis de un texto (obra, guion, dramaturgia) en un proyecto multimedia de Ezchema.
-**Versión de Ezchema:** v0.40 · Formato de documento `v: 4` · Colección Alchemy of Meaning (Alquimia del Significado), hectorcruz.com.mx.
+**Versión de Ezchema:** v0.42 · Formato de documento `v: 4` · Colección Alchemy of Meaning (Alquimia del Significado), hectorcruz.com.mx.
 
 ## 0. Cambios para el skill desde la versión anterior de este documento
 
@@ -9,6 +9,7 @@
 2. **Caracteres seguros para el PDF.** No uses flechas (→), ≈, ≥, ✓ ni emoji en textos; usa `·`, `–` o `»` (ver 2.1). Ezchema v0.39 ya los cambia solo, pero conviene escribirlos limpios.
 3. **Descripción del proyecto:** un solo párrafo, 600–1500 caracteres. La lista técnica la muestra completa hasta unas 24 líneas.
 4. **Acomodo actualizado** para hojas verticales (3.2) y ejemplo nuevo (11).
+5. **Tarjetas plegadas y escala (v0.42).** En proyectos con muchos equipos usa `fold: "c"` (compacta) en tarjetas secundarias y `ns` (0.55–1) para que el diagrama de señal quepa en una hoja carta (ver 5.2).
 
 ## 1. Qué produce el skill
 
@@ -154,6 +155,10 @@ Los elementos de planta no se mueven. Sirve si el skill no calcula posiciones, p
 - **`software`**: licencia; no lleva puertos.
 - **`rigging`**: soporte o montaje; va a la sección Montaje y rigging de la lista.
 - **`person`**: rol del equipo humano (operador, técnico); va a la lista de personal.
+- **Tamaño de la tarjeta (v0.42, opcional, todas las tarjetas):**
+  - `fold`: `"c"` compacta (ícono chico, nombre y puertos; unos 150–230 × 72 px) o `"m"` mínima (solo nombre, puertos como puntos; 26 px de alto). Sin el campo, la tarjeta es completa (190 px de ancho o más, unos 86–98 px de alto).
+  - `ns`: escala propia de la tarjeta, de 0.3 a 1.5 (1 por defecto). Se multiplica por `cardScale` del documento.
+  - Regla práctica: con más de 10 tarjetas en una hoja carta vertical, usa `fold: "c"`; con más de 16, `fold: "c"` y `ns: 0.85`.
 
 ### 5.3 Nota de texto (`note`)
 `text` admite un formato mínimo:

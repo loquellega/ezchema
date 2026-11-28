@@ -1,6 +1,6 @@
 <img src="icon-512.png" width="96" alt="Ezchema">
 
-# EZCHEMA · v0.41
+# EZCHEMA · v0.42
 
 Maquetador libre de diagramas de montaje y señal, plantas a escala y previsualización 3D para proyectos multimedia escénicos: teatro, danza, música e instalación.
 
