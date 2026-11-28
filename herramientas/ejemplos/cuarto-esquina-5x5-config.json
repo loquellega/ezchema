@@ -1,0 +1,10 @@
+{
+ "proyecto": {"nombre": "Cuarto de esquina 5 × 5", "disenador": "Héctor Cruz Juárez", "fecha": "2026-11-28", "version": "borrador 1"},
+ "cuarto": {"ancho": 5, "fondo": 5, "alto": 3.2},
+ "configuracion": "esquina",
+ "proyector": {"modelo": "Epson 1080p", "res": [1920, 1080], "aspect": "16:9", "trMin": 1.2, "trMax": 1.45, "lm": 3000, "alturaLente": 3.0},
+ "holguraTrasera": 0.5,
+ "imagenArriba": 2.95,
+ "fuente": "Media server",
+ "provee": "Producción"
+}

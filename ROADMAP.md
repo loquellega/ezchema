@@ -28,11 +28,13 @@ Cada entrega lleva un número nuevo; nunca se reutiliza uno.
 - [ ] **Generador de cuarto**: largo × ancho × alto → piso y cuatro muros extruidos, listos para Previz.
 - [ ] Plantillas de escenario (caja negra, italiano, cámara negra) con medidas editables.
 
-## Skill `ezchema-proyeccion`
+## Skill `ezchema-proyeccion` (primera versión hecha)
 
-- [ ] Recibe el espacio (medidas, superficies objetivo) y el equipo (throw ratio, resolución, lúmenes).
-- [ ] Calcula opciones de colocación con un script (no a ojo): distancia, tamaño de imagen, brillo aproximado (lux), densidad, blend y lienzo total en px.
-- [ ] Entrega un informe breve + un `.json` de Ezchema con muros extruidos y proyectores ya colocados y apuntados.
+- [x] Recibe el espacio (medidas, superficies objetivo) y el equipo (throw ratio, resolución, lúmenes).
+- [x] Calcula opciones de colocación con un script (no a ojo): distancia, tamaño de imagen, brillo aproximado (lux), densidad, blend y lienzo total en px.
+- [x] Entrega un informe breve + un `.json` de Ezchema con muros extruidos y proyectores ya colocados y apuntados.
+- [x] Script en `herramientas/proyeccion.py` (configuraciones esquina y muro con blending).
+- [ ] Más configuraciones: tres muros, piso, proyección cenital, rear.
 - [ ] Se puede llamar desde `ezchema-borrador` y desde otros proyectos (aurigaQ, media server, metáforas visuales).
 
 ## Pendientes fuera del código
