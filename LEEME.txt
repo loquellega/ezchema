@@ -1,4 +1,4 @@
-EZCHEMA v0.45
+EZCHEMA v0.46
 =============
 Maquetador de diagramas de montaje y señal para proyectos multimedia
 escénicos. Colección Alchemy of Meaning (Alquimia del Significado).
@@ -20,6 +20,22 @@ Contenido
   LEEME.txt              Este archivo.
   servidor/              Guardado privado en tu hosting (ver
                          servidor/LEEME-servidor.txt).
+
+Novedades v0.46
+  - "Encajar planta en esta hoja" (inspector de la hoja): elige la escala
+    estándar más grande, de 1:50 a 1:300, en la que la planta cabe
+    completa con tiros de proyector y huellas de luz, y la centra en la
+    hoja. Si no cabe ni a 1:300, sugiere pasar la hoja a doble carta.
+  - Cambiar la escala del papel ya no altera las medidas reales: la
+    planta se redibuja a la nueva escala (antes los muros y escenarios
+    cambiaban de tamaño en metros). Nuevas escalas 1:250 y 1:300.
+  - Doble carta en dos cartas: una hoja tabloide puede imprimirse partida
+    en dos cartas con marcas de unión (casilla en el inspector de la
+    hoja). Cada mitad es exactamente una carta.
+  - Al agrandar una hoja (doble carta u horizontal), las hojas vecinas se
+    recorren con su contenido para no encimarse.
+  - Folio: "Código del proyecto" en Proyecto; cada hoja impresa lleva
+    código · número de hoja · versión en el pie.
 
 Novedades v0.45
   - Los enlaces que copia el botón "Enlace" fuera de tu host apuntan a
@@ -66,7 +82,7 @@ Uso sin conexión
   Abre index.html con doble clic en cualquier navegador moderno.
   Todo funciona sin internet salvo la Previz (vista 3D).
 
-Previz, vista 3D (nuevo en v0.30–v0.45)
+Previz, vista 3D (nuevo en v0.30–v0.46)
   Botones "Esquema | Previz" en la barra: cambian entre la planta y la
   previsualización 3D. Lee la planta: proyectores en planta,
   luminarias y formas del boceto. En el inspector de cada forma eliges

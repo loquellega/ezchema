@@ -1,6 +1,25 @@
 # Ezchema · Hoja de ruta
 
-Versión publicada: **v0.45** (dirección pública corregida: hectorcruz.com.mx/app/ezchema/). v0.44: abrir y compartir proyectos con un enlace.
+Versión publicada: **v0.46** (encajar planta en la hoja, escala que conserva medidas, doble carta en dos cartas, folio).
+
+Antes: **v0.45** (dirección pública corregida: hectorcruz.com.mx/app/ezchema/). v0.44: abrir y compartir proyectos con un enlace.
+
+## v0.46 · Papel, primera parte (hecho)
+
+- [x] Encajar planta en la hoja con escala estándar automática (1:50 a 1:300).
+- [x] Cambiar la escala conserva las medidas reales.
+- [x] Doble carta impresa en dos cartas con marcas de unión.
+- [x] Folio (código del proyecto) en el pie de cada hoja.
+- [ ] Hoja de partitura (tres carriles, hitos, curva, cues): ver Whiteboard «Partitura escénica».
+- [ ] QR en cada hoja: llega con Estudio, porque apunta al proyecto en el servidor.
+
+## Estudio (ezchema.hectorcruz.com.mx) · siguiente
+
+- [x] Subdominio creado; el hosting trae SQLite.
+- [ ] Inicio de sesión, lista de proyectos, abrir y guardar en el servidor, versiones.
+- [ ] Respaldo diario y botón «Respaldo completo» (zip).
+- [ ] Copia externa a la carpeta de Google Drive (Apps Script que baja el respaldo con un token; sin credenciales de Google en el servidor).
+- [ ] Bitácora y catálogo.
 
 ## v0.44 · Enlaces (hecho)
 

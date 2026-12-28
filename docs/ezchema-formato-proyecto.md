@@ -1,7 +1,7 @@
 # Ezchema · Formato de proyecto para generar borradores
 
 **Para:** el skill que convierte el análisis de un texto (obra, guion, dramaturgia) en un proyecto multimedia de Ezchema.
-**Versión de Ezchema:** v0.45 · Formato de documento `v: 4` · Colección Alchemy of Meaning (Alquimia del Significado), hectorcruz.com.mx.
+**Versión de Ezchema:** v0.46 · Formato de documento `v: 4` · Colección Alchemy of Meaning (Alquimia del Significado), hectorcruz.com.mx.
 
 ## 0. Cambios para el skill desde la versión anterior de este documento
 
@@ -138,7 +138,7 @@ Los elementos de planta no se mueven. Sirve si el skill no calcula posiciones, p
 ```json
 {"nombre":"", "compania":"", "disenador":"Héctor Cruz Juárez", "venue":"", "fecha":"AAAA-MM-DD", "version":"borrador 1", "contacto":"", "descripcion":"", "logo":""}
 ```
-`descripcion` aparece en la lista técnica y en el PDF; conviene un párrafo claro sobre qué es el dispositivo, cómo se opera y qué debe contemplar el teatro. `logo` es un dataURL de imagen o vacío.
+`codigo` (v0.46, opcional) es el folio del proyecto, por ejemplo `EZ-27-003`: cada hoja impresa lleva código · número de hoja · versión. `descripcion` aparece en la lista técnica y en el PDF; conviene un párrafo claro sobre qué es el dispositivo, cómo se opera y qué debe contemplar el teatro. `logo` es un dataURL de imagen o vacío.
 
 ## 5. Nodos
 
@@ -287,6 +287,8 @@ La regla va en ese orden y gana la primera coincidencia. Ojo: "Video compuesto B
 - `x` e `y` son la esquina superior izquierda de la hoja en el lienzo.
 - Tamaño: carta vertical = 816 × 1056 px (la predeterminada); carta horizontal = 1056 × 816 px, solo si se pide.
 - Una hoja con `skip: true` no se exporta.
+- Una hoja `tabloide` con `split2: true` se imprime partida en dos cartas, con marcas de unión (v0.46).
+- **Planta que no cabe:** elige `scale` para que la planta, con los tiros completos de los proyectores (`dist` × `scale`), quepa en el área útil de su hoja; si no cabe a 37.8 (1:100) en carta vertical, usa para la planta una hoja `tabloide` horizontal. En Ezchema, «Encajar planta en esta hoja» lo hace solo.
 - El PDF de hojas exporta, en orden, lo que cae dentro de cada una, con el cuadro de datos del proyecto.
 
 ## 8. Pantalla en planta ↔ tarjeta del diagrama
