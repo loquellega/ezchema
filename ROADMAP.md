@@ -59,7 +59,7 @@ Cada entrega lleva un número nuevo; nunca se reutiliza uno.
 - [x] **Mapa de píxeles**: hoja de PDF y PNG plantilla para el equipo de motion graphics, con cortes (esquinas, juntas) y zonas de blend marcadas.
 - [x] **Aviso de interferencias**: cuando un haz choca con un volumen o con otro proyector.
 
-## v0.46 · Plantillas de espacio
+## v0.48 · Plantillas de espacio
 
 - [ ] Lienzos en dos filas o mosaico (hoy solo en fila horizontal) y blending vertical.
 - [ ] Resolución también en la tarjeta `proj-*` del diagrama, sincronizada con el proyector en planta.
