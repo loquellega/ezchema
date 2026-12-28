@@ -1,4 +1,4 @@
-EZCHEMA v0.46
+EZCHEMA v0.47
 =============
 Maquetador de diagramas de montaje y señal para proyectos multimedia
 escénicos. Colección Alchemy of Meaning (Alquimia del Significado).
@@ -21,7 +21,22 @@ Contenido
   servidor/              Guardado privado en tu hosting (ver
                          servidor/LEEME-servidor.txt).
 
-Novedades v0.46
+Novedades v0.47
+  - Une las dos versiones que salieron como v0.46 en conversaciones
+    distintas: la de papel (encajar planta, escala, doble carta, folio) y
+    la de la Previz con cámara en vivo. Si tienes cualquiera de las dos,
+    reemplázala con esta.
+  - Previz: nueva fuente "Cámara en vivo" para cada proyector en planta y
+    cada pantalla. Toma una webcam o una cámara virtual (NDI Webcam o
+    SpoutCam en Windows, la cámara virtual de OBS en Mac o Windows), así
+    que cualquier media server (aQ, TouchDesigner, Isadora, Resolume) se
+    ve proyectado en la maqueta. Cada proyector puede usar su propia
+    cámara. "Buscar cámaras" pide el permiso y lista las que ve el
+    navegador. El proyecto guarda solo el nombre de la cámara (cam3) y
+    la vuelve a abrir al entrar a la Previz. Funciona en Chrome y Edge,
+    desde https o con doble clic en el archivo.
+
+Novedades v0.46 (papel)
   - "Encajar planta en esta hoja" (inspector de la hoja): elige la escala
     estándar más grande, de 1:50 a 1:300, en la que la planta cabe
     completa con tiros de proyector y huellas de luz, y la centra en la
@@ -82,7 +97,7 @@ Uso sin conexión
   Abre index.html con doble clic en cualquier navegador moderno.
   Todo funciona sin internet salvo la Previz (vista 3D).
 
-Previz, vista 3D (nuevo en v0.30–v0.46)
+Previz, vista 3D (nuevo en v0.30–v0.47)
   Botones "Esquema | Previz" en la barra: cambian entre la planta y la
   previsualización 3D. Lee la planta: proyectores en planta,
   luminarias y formas del boceto. En el inspector de cada forma eliges
@@ -96,7 +111,7 @@ Previz, vista 3D (nuevo en v0.30–v0.46)
   y botones de 90° en el inspector. Líneas y formas libres se giran con
   el gizmo 3D.
   Contenido proyectado: en el inspector del proyector en planta elige
-  Patrón de prueba, Imagen o Video. La imagen se guarda con el proyecto
+  Patrón de prueba, Imagen, Video o Cámara en vivo. La imagen se guarda con el proyecto
   (reducida a 2048 px). El video corre en loop y no se guarda: al reabrir
   el proyecto hay que volver a cargarlo (MP4 H.264 funciona en todos los
   navegadores). "Editar esquinas" (o "Esquinas" en la barra de Previz)

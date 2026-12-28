@@ -1,8 +1,18 @@
 # Ezchema · Hoja de ruta
 
-Versión publicada: **v0.46** (encajar planta en la hoja, escala que conserva medidas, doble carta en dos cartas, folio).
+Versión publicada: **v0.47**: une la v0.46 de papel (encajar planta, escala que conserva medidas, doble carta en dos cartas, folio) con la v0.46 de la Previz con cámara en vivo, que salieron en conversaciones distintas.
 
 Antes: **v0.45** (dirección pública corregida: hectorcruz.com.mx/app/ezchema/). v0.44: abrir y compartir proyectos con un enlace.
+
+## v0.47 · Cámara en vivo en la Previz (hecho)
+
+Primer paso del Previz vivo de la Constelación Auriga: ver en la maqueta lo que sale de cualquier media server sin compilar nada.
+
+- [x] Fuente `src3: "vivo"` en proyectores en planta y pantallas: webcam o cámara virtual (NDI Webcam, SpoutCam, OBS) por `getUserMedia`.
+- [x] Una cámara por proyector; el proyecto guarda su nombre en `cam3` y la reabre al entrar a la Previz.
+- [x] Encuadre, «Editar esquinas» y sombras igual que con video.
+- [ ] Probar con dos proyectores en la PC con 4090 y en la MacBook Pro M3 (NDI Webcam, SpoutCam, OBS).
+- [ ] Siguiente: contrato de escena (entrada por proyector, piezas móviles, versión numerada) y Previz de escritorio con NDI nativo.
 
 ## v0.46 · Papel, primera parte (hecho)
 
